@@ -6,20 +6,26 @@ using namespace std;
 
 //TODO: Create an enumerator named "Suit." Set the values to be HEARTS, DIAMONDS,
 //      CLUBS, and SPADES
+enum Suit{
+    HEARTS = 1, DIAMONDS, CLUBS, SPADES
+};
 
 //TODO: Create a struct named "Card." It needs to have a variable of type int named 
 //      value and a variable of type Suit named suit.
+struct Card{
+    int value;
+    Suit suit;
+};
 
 //TODO: Create a function of type Card named getRandomCard(). It will not
 //      have any parameters.
-
-//Within getRandomCard()....
+Card getRandomCard(){
     Card randomCard;
-    //TODO: set the value variable within randomCard to be a random number between
-    //      2 and 14
-    randomCard.suit = static_cast<Suit>(rand() % 4);
+    randomCard.value = rand()% 12 + 3;
+    randomCard.suit = static_cast<Suit>(rand() % 4 +1);
     return randomCard;
-//End of getRandomCard()
+}
+
 
 //TODO: Create a function of type void named showCard(). It will take one parameter
 //      of type Card named card.
@@ -28,12 +34,70 @@ using namespace std;
 //      card.value.
 //      For example: if card.value == 13 then cout << "| K "
 //      Please be sure to print the statement exactly how I have it above.
+void showCard(Card card){
+    switch (card.value){
+        case 2:
+            cout<< "| 2 ";
+            break;
+        case 3:
+            cout << "| 3 ";
+            break;
+        case 4:
+            cout << "| 4 ";
+            break;
+        case 5:
+            cout << "| 5 ";
+            break;
+        case 6:
+            cout << "| 6 ";
+            break;
+        case 7:
+            cout << "| 7 ";
+            break;
+        case 8:
+            cout << "| 8 ";
+            break;
+        case 9:
+            cout << "| 9 ";
+            break;
+        case 10:
+            cout << "| 10 ";
+            break;
+        case 11:
+            cout << "| J ";
+            break;
+        case 12:
+            cout << "| Q ";
+            break;
+        case 13:
+            cout << "| K ";
+            break;
+        case 14:
+            cout << "| A ";
+            break;
+    }
+    switch(card.suit){
+        case HEARTS:
+            cout << "H | ";
+            break;
+        case DIAMONDS:
+            cout << "D | ";
+            break;
+        case CLUBS:
+            cout << "C | ";
+            break;
+        case SPADES:
+            cout << "S | ";
+            break;
+    }
+}
+
 //
 //TODO: Still within the function, create a switch statement that will check the
 //      value of card.suit. For example: If card.suit == HEARTS then
 //      cout << "heart |" Remember to have the cout exactly as written
 
-//Because I am nice I have provided the next part ;)
+//Because I am nice I have provided the next part ;) bless
 void dealCardAndTotal(int& aceCount, int& total) {
     Card newCard = getRandomCard();
     showCard(newCard);
@@ -53,10 +117,24 @@ void dealCardAndTotal(int& aceCount, int& total) {
 //TODO: Create a function of type bool named hasBlackjack(). It takes 1 parameter
 //      of type int named total.
 //      If the total is equal to 21 then return true else false
+bool hasBlackjack(int total){
+    bool winner = true;
+    if (total != 21){
+        winner = false;
+    }
+    return winner;
+}
 
 //TODO: Create a function of type bool named hasBusted(). It takes 1 parameter
 //      of type int named total.
 //      If the total is greater than 21 then return true else false
+bool hasBusted(int total){
+    bool bust = false;
+    if (total > 21){
+        bust = true;
+    }
+    return bust;
+}
 
 void playBlackjack() {
     int playerTotal = 0;
@@ -65,18 +143,27 @@ void playBlackjack() {
     int dealerAceCount = 0;
 
     cout << "Your cards: ";
+    dealCardAndTotal(playerAceCount, playerTotal);
+    dealCardAndTotal(playerAceCount, playerTotal);
     //TODO: This is the user's hand. Deal them two cards
     //      by calling dealCardAndTotal() twice.
 
     cout << endl;
 
     cout << "Dealer's cards: ";
-    cout << "? ";
+    dealCardAndTotal(dealerAceCount, dealerTotal);
+    cout << "? | ";
     //TODO: This is the dealer's hand, so you will only be dealing 1 card right now
   
     cout << endl;
 
     while (true) {
+        if (hasBlackjack(playerTotal)){
+            break;
+        }
+        else if (hasBusted(playerTotal)){
+            break;
+        }
         //TODO: check to see if the player has a blackjack
         //      else check to see if the player busted
 
@@ -87,6 +174,7 @@ void playBlackjack() {
 
         if (choice == 'h') {
             cout << "You drew a card: ";
+            dealCardAndTotal(playerAceCount, playerTotal);
             //TODO: Draw another card for the player
 
             cout << endl;
@@ -101,9 +189,19 @@ void playBlackjack() {
     if (!hasBlackjack(playerTotal) && !hasBusted(playerTotal)) {
         //TODO: reveal the dealer's second card (hint: draw a new card)
         //      After which print the dealer's total to the console
-
+        dealCardAndTotal(dealerAceCount, dealerTotal);
+        cout << "Dealer Total: " << dealerTotal << endl;
         //TODO: If the dealer's total is less than 17 then deal a new card
-
+        if (dealerTotal < 17){
+            dealCardAndTotal(dealerAceCount, dealerTotal);
+            cout << "Dealer Total: " << dealerTotal << endl;
+        }
+        /*if (hasBlackjack(dealerTotal)){
+            cout << "Dealer has Blackjack! You win!";
+        }
+        else if (hasBusted(dealerTotal)){
+            cout << "Busted! Youd lose!";
+        }*/
         //TODO: Check to see if the user has a blackjack else check if they have
         //      busted
     }
